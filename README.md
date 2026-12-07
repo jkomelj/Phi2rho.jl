@@ -1,6 +1,6 @@
 High-precision computation of Owen's $T$ function and the bivariate normal integral in Julia.
 
-This package is a native Julia port of the CRAN R package **Phi2rho**. Rather than a literal one-to-one vectorized translation, the algorithms have been redesigned and optimized specifically for Julia—leveraging scalar loops, type stability, and direct support for `Double64` (106-bit) and native `BigFloat` (MPFR) arithmetic without wrapper overhead, yielding significant speedups while maintaining full accuracy.
+This package is a native Julia port of the CRAN R package **Phi2rho 1.1.0**. Rather than a literal one-to-one vectorized translation, the algorithms have been redesigned and optimized specifically for Julia—leveraging scalar loops, type stability, and direct support for `Double64` (106-bit) and native `BigFloat` (MPFR) arithmetic without wrapper overhead, yielding significant speedups while maintaining full accuracy.
 
 ## Quick Start
 
