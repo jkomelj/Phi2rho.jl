@@ -4,26 +4,33 @@ raw"""
 Computes Owen's T function $T(h, a)$, which represents the probability that 
 $X > h$ and $0 < Y < aX$, where $X$ and $Y$ are independent standard normal
 random variables.
+
 # Arguments
-- `h::AbstractVector`: Vector or scalar of location parameters 
-  (supports Float64, Double64, and BigFloat accuracy).
-- `a::AbstractVector`: Vector or scalar of Owen's scaling parameters 
+- `h`: Vector or scalar of location parameters 
+  (supports `Float64`, `Double64`, and `BigFloat` accuracy).
+- `a`: Vector or scalar of Owen's scaling parameters 
   (must match the type of `h`).
 - `opt::Bool`: If `true`, enables accelerated (transformed) series calculations.
 - `fun::Symbol`: Which internal worker algorithm to use (`:mowent`, `:towent`,
-   or `:vowent`).
+  or `:vowent`).
 - `max_iter::Int`: Maximum number of iterations for the series computation.
 - `silent::Bool`: If `true`, suppresses warning messages regarding convergence.
+
+# Details
+If `h` and `a` are both vectors, they must be of the same length. If one of
+`h` and `a` is a vector and the other is a scalar, the latter is replicated to
+the length of the former. The calculation is performed component-wise.
 
 # Returns
 A `Tuple` containing:
 - `z`: A vector or scalar of the computed function values (of the same type
-   as the input data).
+  as the input data).
 - `n`: A vector or scalar of integers tracking the number of iterations
-   performed per element.
+  performed per element.
 """
-function owent(h, a; opt::Bool = true, fun::Symbol = :mowent, 
+function owent(h, a; opt::Bool = true, fun::Symbol = :mowent,
                max_iter::Int = MAX_ITER[], silent::Bool = false)
+  all_scalars = !(h isa AbstractArray) && !(a isa AbstractArray)
   # chkargs1 returns new normalized vectors without mutating the caller's inputs
   h, a, len_org, _ = chkargs1(h, a, opt)
   if !(fun in (:mowent, :towent, :vowent))
@@ -113,5 +120,5 @@ function owent(h, a; opt::Bool = true, fun::Symbol = :mowent,
     end
   end
    
-  return z, n
+  return all_scalars ? (z[1], n[1]) : (z, n)
 end

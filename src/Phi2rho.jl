@@ -1,7 +1,6 @@
 module Phi2rho
 
 using Printf
-using Polyester
 
 using StatsFuns
 using SpecialFunctions
@@ -21,8 +20,24 @@ using DoubleFloats
 const MAX_ITER = Ref{Int}(5000)
 const SILENT   = Ref{Bool}(false)
 
+"""
+    set_max_iter(n::Int)
+
+Set the maximum number of iterations allowed in the series recursion
+for `owent` and `Phi2xy` (defaults to `5000`).
+"""
 set_max_iter(n::Int) = (MAX_ITER[] = n)
-set_silent(b::Bool)  = (SILENT[] = b)
+
+"""
+    set_silent(b::Bool)
+
+Enable or disable warning messages, such as convergence warnings
+when the maximum number of iterations is reached (defaults to `false`).
+Even when warnings are suppressed, non-convergence can still be detected
+by checking whether the returned iteration count is `-1` for each
+individual component.
+"""
+set_silent(b::Bool) = (SILENT[] = b)
 
 # Direct bindings to MPFR C library for in-place BigFloat arithmetic
 const MPFR_LIB = Base.MPFR.libmpfr
@@ -198,9 +213,9 @@ end
 
 @inline function norm_cdf(x::Double64, sqrt_2::Double64)
   if x >= 0
-    return 0.5 * (1 + DoubleFloats.erf(x / sqrt_2))
+    return 0.5 * (1 + SpecialFunctions.erf(x / sqrt_2))
   else
-    return 0.5 * DoubleFloats.erfc(-x / sqrt_2)
+    return 0.5 * SpecialFunctions.erfc(-x / sqrt_2)
   end
 end
 

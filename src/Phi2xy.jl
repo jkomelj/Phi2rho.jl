@@ -50,27 +50,33 @@ Computes the bivariate normal cumulative distribution function $\Phi_2(x, y, \rh
 representing the integral over the region $(-\infty, x] \times (-\infty, y]$.
 
 # Arguments
-- `x::AbstractVector`: Vector or scalar of upper integration limits 
-  for the first variable (supports Float64, Double64, and BigFloat accuracy).
-- `y::AbstractVector`: Vector or scalar of upper integration limits 
-  for the second variable (must match the type of `x`).
-- `rho::AbstractVector`: Vector or scalar of correlation coefficients 
-  (must match the type of `x` and satisfy $|\rho| \le 1$).
+- `x`: Vector or scalar of upper integration limits for the first variable
+  (supports `Float64`, `Double64`, and `BigFloat` accuracy).
+- `y`: Vector or scalar of upper integration limits for the second variable
+  (must match the type of `x`).
+- `rho`: Vector or scalar of correlation coefficients (must match the type of
+  `x` and satisfy $|\rho| \le 1$).
 - `opt::Bool`: If `true`, enables accelerated series expansion methods.
 - `fun::Symbol`: Which internal worker algorithm to use for the underlying Owen's
-   T evaluation (`:mowent`, `:towent`, or `:vowent`).
+  T evaluation (`:mowent`, `:towent`, or `:vowent`).
 - `max_iter::Int`: Maximum number of iterations for the underlying series.
 - `silent::Bool`: If `true`, suppresses warning messages regarding convergence.
+
+# Details
+Among `x`, `y`, and `rho`, all vector arguments must have the same length, while
+any scalar arguments are replicated to match that length. The calculation is
+performed component-wise.
 
 # Returns
 A `Tuple` containing:
 - `z`: A vector or scalar of the computed bivariate probabilities (of the same
-   type as the input data).
+  type as the input data).
 - `n`: A vector or scalar of integers tracking the max iterations performed
-   during the internal evaluations.
+  during the internal evaluations.
 """
 function Phi2xy(x, y, rho; opt::Bool = true, fun::Symbol = :mowent, 
                 max_iter::Int = MAX_ITER[], silent::Bool = false)  
+  all_scalars = !(x isa AbstractArray) && !(y isa AbstractArray) && !(rho isa AbstractArray)
   # chkargs2 returns new normalized vectors without mutating the caller's inputs
   x, y, rho, px, py, dim, _ = chkargs2(x, y, rho, opt) 
   if !(fun in (:mowent, :towent, :vowent))
@@ -252,5 +258,5 @@ function Phi2xy(x, y, rho; opt::Bool = true, fun::Symbol = :mowent,
     end
   end
 
-  return z, n
+  return all_scalars ? (z[1], n[1]) : (z, n)
 end
