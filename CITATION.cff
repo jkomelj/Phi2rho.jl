@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+title: "Phi2rho.jl: Owen's T function and bivariate normal integral"
+message: "If you use this software in your research, please cite both the package and the accompanying paper."
+type: software
+authors:
+  - given-names: Janez
+    family-names: Komelj
+    email: jkomelj@siol.net
+    orcid: "https://orcid.org/0009-0002-3474-2654"
+repository-code: "https://github.com/jkomelj/Phi2rho.jl"
+url: "https://github.com/jkomelj/Phi2rho.jl"
+abstract: >-
+  A Julia package for numerically stable, fast-convergent, double- and arbitrary-precision
+  computation of Owen's T function and the bivariate standard normal cumulative distribution
+  function using modified Euler's arctangent series and simple recursion.
+keywords:
+  - Julia
+  - Owen's T function
+  - bivariate normal integral
+  - Euler's arctangent series
+  - special functions
+  - arbitrary precision
+  - numerical methods
+license: GPL-3.0-or-later
+version: "0.1.0"
+date-released: "2026-12-20"
+preferred-citation:
+  type: article
+  authors:
+    - given-names: Janez
+      family-names: Komelj
+  title: "The Bivariate Normal Integral via Owen's T Function as a Modified Euler's Arctangent Series"
+  journal: "American Journal of Computational Mathematics"
+  volume: 13
+  issue: 4
+  year: 2023
+  start: 476
+  end: 504
+  doi: "10.4236/ajcm.2023.134026"
+  url: "https://arxiv.org/abs/2312.00011"
+  notes: "Revised postprint at arXiv:2312.00011"
+  identifiers:
+    - type: doi
+      value: "10.4236/ajcm.2023.134026"
+      description: "Published journal article"
+    - type: other
+      value: "arXiv:2312.00011"
+      description: "Revised postprint on arXiv"
